@@ -1,0 +1,51 @@
+{% extends "Tasks/base.html" %}
+
+{% block content %}
+<div class="task-form-container">
+    <h2>{% if form.instance.pk %}Edit Task{% else %}New Task{% endif %}</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Title</label>
+        {{ form.title }}
+
+        <label>Description</label>
+        {{ form.description }}
+
+        <div class="form-row">
+            <div>
+                <label>Priority</label>
+                {{ form.priority }}
+            </div>
+            <div>
+                <label>Status</label>
+                {{ form.status }}
+            </div>
+        </div>
+
+        <label>Due Date</label>
+        {{ form.due_date }}
+
+        <label>Progress: <span id="progressValue">{{ form.progress.value }}%</span></label>
+        {{ form.progress }}
+
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">
+                {% if form.instance.pk %}Update Task{% else %}Create Task{% endif %}
+            </button>
+            <a href="{% url 'dashboard' %}" class="btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<script>
+const progress = document.getElementById("id_progress");
+const value = document.getElementById("progressValue");
+
+if (progress) {
+    value.innerText = progress.value + "%";
+    progress.oninput = () => value.innerText = progress.value + "%";
+}
+</script>
+{% endblock %}

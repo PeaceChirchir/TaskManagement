@@ -1,0 +1,345 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+h1, h2, h3 {
+    color: #2c3e50;
+}
+
+a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* -------------------------
+   Task List & Cards
+-------------------------- */
+.task-list {
+    padding: 0;
+    margin: 0;
+}
+
+.task-list li {
+    margin-bottom: 20px;
+    list-style: none;
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: #fff;
+    transition: box-shadow 0.3s ease;
+}
+
+.task-list li:hover {
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+}
+
+/* -------------------------
+   Priority Badges
+-------------------------- */
+.priority {
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    margin-right: 5px;
+    display: inline-block;
+    color: white;
+    text-transform: uppercase;
+}
+
+/* Priority colors */
+.priority.high {
+    background-color: #e74c3c;  /* red */
+}
+
+.priority.medium {
+    background-color: #f1c40f;  /* yellow */
+    color: black;
+}
+
+.priority.low {
+    background-color: #2ecc71;  /* green */
+}
+
+/* -------------------------
+   Status Labels
+-------------------------- */
+.status {
+    display: inline-block;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    margin-left: 5px;
+    color: white;
+    text-transform: uppercase;
+}
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .btn-logout {
+        width: 100%;
+        padding: 10px;}}
+
+
+/* Status colors */
+.status.pending { background-color: #f39c12; }      /* orange */
+.status.in-progress { background-color: #3498db; }  /* blue */
+.status.completed { background-color: #2ecc71; }   /* green */
+
+/* -------------------------
+   Progress Bars
+-------------------------- */
+.progress-container {
+    width: 100%;
+    background-color: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.progress-bar {
+    height: 16px;
+    background-color: #4caf50;
+    text-align: right;
+    padding-right: 5px;
+    color: white;
+    font-size: 12px;
+    line-height: 16px;
+    transition: width 0.5s ease-in-out;
+    border-radius: 10px 0 0 10px;
+}
+
+/* Optional: color based on progress */
+.progress-bar.low { background-color: #e74c3c; }
+.progress-bar.medium { background-color: #f1c40f; color: black; }
+.progress-bar.high { background-color: #2ecc71; }
+
+/* -------------------------
+   Alerts
+-------------------------- */
+.alert-80 {
+    border: 1px solid red;
+    padding: 10px;
+    margin-top: 20px;
+    border-radius: 5px;
+    background-color: #ffe0e0;
+}
+
+/* -------------------------
+   Buttons / Links
+-------------------------- */
+a.edit, a.delete {
+    margin-right: 10px;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 5px;
+}
+
+a.edit {
+    background-color: #3498db;
+    color: white;
+}
+
+a.delete {
+    background-color: #e74c3c;
+    color: white;
+}
+
+a.edit:hover {
+    background-color: #2980b9;
+}
+
+a.delete:hover {
+    background-color: #c0392b;
+}
+.task-form-container {
+    max-width: 600px;
+    margin: auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+
+.task-form-container label {
+    font-weight: 600;
+    display: block;
+    margin-top: 15px;
+}
+
+.task-form-container input,
+.task-form-container select,
+.task-form-container textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.form-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.btn-primary {
+    background: #3b82f6;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+}
+
+.btn-secondary {
+    background: #e5e7eb;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+.card, .task-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.05);
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.priority {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.priority.high { background: #fecaca; color: #991b1b; }
+.priority.medium { background: #fde68a; color: #92400e; }
+.priority.low { background: #bbf7d0; color: #065f46; }
+
+.progress-container {
+    background: #eee;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.progress-bar {
+    background: #3b82f6;
+    color: white;
+    text-align: center;
+    padding: 4px 0;
+    font-size: 12px;
+}
+
+.task-actions a {
+    margin-right: 10px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+}
+
+.alert {
+    background: #fee2e2;
+    padding: 10px;
+    border-radius: 10px;
+}
+/* Header navbar */
+header .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* stack on small screens */
+    padding: 10px 20px;
+    background-color: #3b82f6;
+    color: white;
+}
+
+header h1 a {
+    color: white;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.nav-link:hover {
+    text-decoration: underline;
+}
+
+/* Logout button */
+.logout-form {
+    margin: 0;
+}
+
+.btn-logout {
+    background-color: #ef4444; /* red */
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-logout:hover {
+    background-color: #dc2626;
+}
+
+/* Responsive on mobile */
+@media (max-width: 768px) {
+    header .header-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    nav {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-logout {
+        width: 100%; /* full width on mobile */
+        padding: 10px;
+    }
+
+    .nav-link {
+        width: 100%; /* links stack vertically */
+        padding: 8px 0;
+    }
+}

@@ -1,0 +1,112 @@
+
+{% extends "Tasks/base.html" %}
+
+{% block content %}
+<h1>Task Management</h1>
+
+<!-- ADD TASK (Improved & Responsive) -->
+<div class="card add-task-card">
+    <h3>➕ New Task</h3>
+
+    <form method="post" class="add-task-form">
+        {% csrf_token %}
+
+        <div class="form-group">
+            {{ form.title.label_tag }}
+            {{ form.title }}
+        </div>
+
+        <div class="form-group">
+            {{ form.description.label_tag }}
+            {{ form.description }}
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                {{ form.priority.label_tag }}
+                {{ form.priority }}
+            </div>
+
+            <div class="form-group">
+                {{ form.status.label_tag }}
+                {{ form.status }}
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                {{ form.due_date.label_tag }}
+                {{ form.due_date }}
+            </div>
+
+            <div class="form-group">
+                {{ form.progress.label_tag }}
+                {{ form.progress }}
+            </div>
+        </div>
+
+        <button type="submit" class="btn-primary full-width">
+            Add Task
+        </button>
+    </form>
+</div>
+
+<hr>
+
+<!-- TASK LIST -->
+{% for task in tasks %}
+<div class="task-card">
+
+    <div class="task-header">
+        <strong>{{ task.title }}</strong>
+
+        {% if task.priority %}
+            <span class="priority {{ task.priority.name|lower }}">
+                {{ task.priority.name }}
+            </span>
+        {% endif %}
+    </div>
+
+    <p>{{ task.description }}</p>
+
+    <small>📅 Due: {{ task.due_date|date:"d M Y H:i" }}</small>
+
+    <!-- PROGRESS -->
+    <div class="progress-container">
+        <div class="progress-bar" style="width: {{ task.progress }}%;">
+            {{ task.progress }}%
+        </div>
+    </div>
+
+    {% if task.status %}
+        <small>Status: {{ task.status.name }}</small>
+    {% endif %}
+
+    <div class="task-actions">
+        <a href="{% url 'task_update' task.id %}">Edit</a>
+        <a href="{% url 'task_delete' task.id %}">Delete</a>
+    </div>
+</div>
+
+{% empty %}
+<p>No tasks yet.</p>
+{% endfor %}
+<h2>Edit Task</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}  <!-- All text fields and other fields appear here -->
+    <button type="submit" class="btn-primary">Save Changes</button>
+</form>
+<!-- ALERT -->
+{% if upcoming_80 %}
+<div class="alert">
+    <h4>⚠ Tasks Near Deadline</h4>
+    <ul>
+        {% for task in upcoming_80 %}
+            <li>{{ task.title }} — {{ task.due_date|date:"d M Y H:i" }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+{% endblock %}
